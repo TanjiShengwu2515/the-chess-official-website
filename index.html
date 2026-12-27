@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>The Chess · 官网</title>
+<meta name="description" content="The Chess 官方公告与下载页，由奇點游戏工作室™ 制作与开发，LSO AB™、碳基生物綜合體工作室™「LunarX AB™」提供技术支持，历史策略对战题材回合制卡牌游戏，支持 Android 端与网页端，暂不支持联机与 iOS。">
+<link rel="icon" type="image/png" href="https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/logo.png">
+<style>
+  :root {
+    color-scheme: light;
+    --text: #1e293b;
+    --text-soft: #475569;
+    --muted: #64748b;
+    --line: rgba(255, 255, 255, 0.72);
+    --card: rgba(255, 255, 255, 0.74);
+    --blue: #4f7cff;
+    --violet: #7c5cff;
+    --pink: #f06aa8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --radius: 20px;
+    --shadow-soft: 0 10px 32px rgba(30, 41, 59, 0.08);
+    --shadow-glow:
+      0 16px 40px rgba(79, 124, 255, 0.16),
+      0 4px 18px rgba(240, 106, 168, 0.10);
+    --grad: linear-gradient(135deg, #5b8cff 0%, #7c5cff 48%, #f06aa8 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background: #f8f7ff;
+  }
+
+  .bg-photo {
+    position: fixed;
+    inset: -4%;
+    z-index: -3;
+    background-color: #f8f7ff;
+    background-image: url('https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.05);
+    animation: bgDrift 26s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgDrift {
+    0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+    100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+  }
+
+  .bg-veil {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 60vw at 12% 8%, rgba(255, 255, 255, 0.58), transparent 65%),
+      radial-gradient(50vw 50vw at 88% 15%, rgba(255, 214, 240, 0.26), transparent 62%),
+      radial-gradient(55vw 55vw at 50% 105%, rgba(214, 232, 255, 0.34), transparent 68%),
+      linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.46));
+  }
+
+  .bg-orb {
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(46px);
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  .orb-1 {
+    width: 260px;
+    height: 260px;
+    left: -60px;
+    top: 8%;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.28), transparent 70%);
+    animation: floatOrb 14s ease-in-out infinite alternate;
+  }
+
+  .orb-2 {
+    width: 300px;
+    height: 300px;
+    right: -80px;
+    top: 36%;
+    background: radial-gradient(circle, rgba(240, 106, 168, 0.24), transparent 70%);
+    animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+  }
+
+  .orb-3 {
+    width: 240px;
+    height: 240px;
+    left: 28%;
+    bottom: -60px;
+    background: radial-gradient(circle, rgba(91, 140, 255, 0.22), transparent 70%);
+    animation: floatOrb 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatOrb {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(24px, -28px, 0) scale(1.12); }
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 18px 110px;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 24px rgba(30, 41, 59, 0.06);
+    position: sticky;
+    top: 14px;
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.10);
+    padding: 3px;
+    overflow: hidden;
+  }
+
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav a.nav-btn {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--violet);
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.10);
+    border: 1px solid rgba(124, 92, 255, 0.18);
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .nav a.nav-btn:hover {
+    background: rgba(124, 92, 255, 0.16);
+    box-shadow: 0 0 18px rgba(124, 92, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .nav a.nav-btn-web {
+    color: #334155;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+
+  .nav a.nav-btn-web:hover {
+    background: #fff;
+    box-shadow: 0 0 18px rgba(79, 124, 255, 0.22);
+  }
+
+  .nav a.nav-btn-donate {
+    color: #be185d;
+    background: rgba(240, 106, 168, 0.12);
+    border: 1px solid rgba(240, 106, 168, 0.28);
+  }
+
+  .nav a.nav-btn-donate:hover {
+    background: rgba(240, 106, 168, 0.20);
+    box-shadow: 0 0 18px rgba(240, 106, 168, 0.28);
+  }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform 0.28s cubic-bezier(.2,.7,.2,1),
+      box-shadow 0.28s ease,
+      border-color 0.28s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-glow);
+  }
+
+  header.hero {
+    padding: 40px 26px 40px;
+    text-align: center;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(91,140,255,.45), rgba(240,106,168,.35), rgba(255,255,255,.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 16px;
+    padding: 10px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 14px 32px rgba(30, 41, 59, 0.10),
+      0 0 24px rgba(124, 92, 255, 0.12);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(91, 140, 255, 0.11);
+    border: 1px solid rgba(91, 140, 255, 0.22);
+    color: #3b5bdb;
+    font-size: 12.5px;
+    font-weight: 650;
+    margin-bottom: 14px;
+    box-shadow: 0 0 18px rgba(91, 140, 255, 0.14);
+  }
+
+  .badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 10px rgba(124, 92, 255, 0.85);
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+
+  h1 {
+    font-size: clamp(30px, 6.5vw, 44px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #172033;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.8);
+  }
+
+  h1 .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(124, 92, 255, 0.20));
+  }
+
+  .subtitle {
+    color: var(--text-soft);
+    font-size: 15px;
+    max-width: 640px;
+    margin: 12px auto 0;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease,
+      background 0.22s ease;
+  }
+
+  .btn svg { width: 16px; height: 16px; }
+
+  .btn-primary {
+    background: var(--grad);
+    color: #fff;
+    box-shadow:
+      0 10px 26px rgba(124, 92, 255, 0.32),
+      0 0 0 1px rgba(255,255,255,0.25) inset;
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.42), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.55s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 14px 34px rgba(124, 92, 255, 0.44),
+      0 0 24px rgba(240, 106, 168, 0.28);
+  }
+
+  .btn-primary:hover::after { left: 140%; }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.78);
+    color: #334155;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 6px 18px rgba(30, 41, 59, 0.06);
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(79, 124, 255, 0.18);
+  }
+
+  .btn-donate {
+    background: linear-gradient(135deg, #f06aa8 0%, #f59e0b 100%);
+    color: #fff;
+    box-shadow:
+      0 10px 26px rgba(240, 106, 168, 0.30),
+      0 0 0 1px rgba(255,255,255,0.25) inset;
+  }
+
+  .btn-donate:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 14px 34px rgba(240, 106, 168, 0.42),
+      0 0 24px rgba(245, 158, 11, 0.28);
+  }
+
+  .btn.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  section.card {
+    padding: 26px 24px;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 18.5px;
+    font-weight: 750;
+    color: #172033;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h2::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--grad);
+    box-shadow: 0 0 10px rgba(124, 92, 255, 0.35);
+  }
+
+  p {
+    font-size: 14.5px;
+    color: var(--text-soft);
+  }
+
+  .notice-title {
+    font-size: 15.5px;
+    font-weight: 750;
+    color: #172033;
+    margin-bottom: 10px;
+  }
+
+  .notice-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .notice-list li {
+    font-size: 14px;
+    color: var(--text-soft);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .notice-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 8px rgba(124, 92, 255, 0.55);
+  }
+
+  .warn {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .studio-card {
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.64);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 6px 18px rgba(30, 41, 59, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .studio-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 14px 30px rgba(79, 124, 255, 0.18),
+      0 0 22px rgba(240, 106, 168, 0.10);
+  }
+
+  .studio-logo-box {
+    width: 100%;
+    height: 124px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: #ffffff;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 6px 18px rgba(30, 41, 59, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .studio-logo-box img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .studio-name {
+    font-size: 14.5px;
+    font-weight: 750;
+    color: #172033;
+    line-height: 1.45;
+  }
+
+  .studio-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .feat {
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 6px 18px rgba(30, 41, 59, 0.05);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .feat:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 12px 26px rgba(79, 124, 255, 0.16),
+      0 0 18px rgba(240, 106, 168, 0.10);
+  }
+
+  .feat-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, rgba(91,140,255,0.16), rgba(240,106,168,0.14));
+    color: #4f63d8;
+    box-shadow: 0 0 16px rgba(124, 92, 255, 0.12);
+  }
+
+  .feat-ico svg { width: 18px; height: 18px; }
+
+  .feat h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+
+  .feat p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .download-item {
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.64);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 6px 18px rgba(30, 41, 59, 0.05);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .download-item:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 14px 30px rgba(79, 124, 255, 0.18),
+      0 0 22px rgba(240, 106, 168, 0.10);
+  }
+
+  .download-item.primary {
+    background:
+      linear-gradient(160deg, rgba(91,140,255,0.12), rgba(255,255,255,0.76) 62%);
+    border-color: rgba(124, 92, 255, 0.28);
+  }
+
+  .download-item h3 {
+    font-size: 15.5px;
+    font-weight: 750;
+    color: #172033;
+  }
+
+  .download-item .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 14px;
+  }
+
+  .download-item .btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 10px 12px;
+  }
+
+  .tip {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  ul.status-list {
+    list-style: none;
+  }
+
+  ul.status-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.28);
+    font-size: 14.5px;
+    color: var(--text-soft);
+  }
+
+  ul.status-list li:last-child {
+    border-bottom: none;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .status-pill.ok {
+    color: #15803d;
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(34, 197, 94, 0.22);
+  }
+
+  .status-pill.ok::before {
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  }
+
+  .status-pill.dev {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.26);
+  }
+
+  .status-pill.dev::before {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+    animation: pulseDot 1.8s infinite;
+  }
+
+  .status-pill.na {
+    color: #64748b;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  .status-pill.na::before {
+    background: #94a3b8;
+  }
+
+  .donate-card {
+    text-align: center;
+    padding: 8px 0 0;
+  }
+
+  .donate-card p {
+    max-width: 560px;
+    margin: 0 auto 16px;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #334155;
+    text-decoration: none;
+    font-size: 13.5px;
+    box-shadow: 0 4px 14px rgba(30, 41, 59, 0.05);
+    transition: all 0.22s ease;
+    word-break: break-all;
+  }
+
+  .contact-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(124, 92, 255, 0.35);
+    box-shadow:
+      0 10px 24px rgba(79, 124, 255, 0.18),
+      0 0 16px rgba(240, 106, 168, 0.12);
+  }
+
+  .contact-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--violet);
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 18px 10px 0;
+    font-size: 12.5px;
+    color: #475569;
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+  }
+
+  footer p {
+    font-size: 12.5px;
+    color: #475569;
+    margin: 4px 0;
+  }
+
+  /* 右下角背景音乐控制按钮 */
+  .music-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 16px;
+    max-width: min(340px, calc(100vw - 28px));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.88);
+    color: #334155;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 8px 24px rgba(30, 41, 59, 0.12),
+      0 0 16px rgba(124, 92, 255, 0.10);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease,
+      opacity 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .music-btn:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(79, 124, 255, 0.20);
+  }
+
+  .music-btn:active {
+    transform: scale(0.98);
+  }
+
+  .music-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(124, 92, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .music-ico svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .music-title {
+    font-size: 11.5px;
+    font-weight: 650;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+  }
+
+  .music-status {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .music-btn.muted .music-ico {
+    background: #94a3b8;
+    box-shadow: none;
+  }
+
+  .music-btn.muted .music-title {
+    color: #475569;
+  }
+
+  .music-btn.unavailable {
+    opacity: 0.72;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+    transition:
+      opacity 0.7s cubic-bezier(.2,.7,.2,1),
+      transform 0.7s cubic-bezier(.2,.7,.2,1),
+      box-shadow 0.28s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-photo,
+    .bg-orb,
+    .badge .dot,
+    .status-pill.dev::before {
+      animation: none;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: box-shadow 0.25s ease;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .page {
+      padding: 20px 14px 104px;
+    }
+
+    .nav {
+      top: 10px;
+      padding: 8px 10px;
+    }
+
+    .brand {
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-actions {
+      gap: 5px;
+    }
+
+    .nav a.nav-btn {
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+
+    header.hero {
+      padding: 32px 18px 30px;
+    }
+
+    .hero-logo {
+      width: 86px;
+      height: 86px;
+      padding: 8px;
+    }
+
+    section.card {
+      padding: 22px 18px;
+    }
+
+    .studio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .studio-logo-box {
+      height: 120px;
+    }
+
+    .download-grid {
+      grid-template-columns: 1fr;
+    }
+
+    ul.status-list li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .music-btn {
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 11px;
+      gap: 8px;
+      border-radius: 14px;
+      max-width: calc(100vw - 20px);
+    }
+
+    .music-title {
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand {
+      font-size: 12px;
+    }
+
+    .nav a.nav-btn {
+      padding: 5px 7px;
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-photo" id="bgPhoto"></div>
+<div class="bg-veil"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="page">
+
+  <div class="nav">
+    <div class="brand">
+      <span class="brand-mark">
+        <img src="https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/logo.png" alt="The Chess Logo" referrerpolicy="no-referrer" onerror="fallbackImg(this, 'logo.png')">
+      </span>
+      The Chess
+    </div>
+
+    <div class="nav-actions">
+      <a class="nav-btn nav-btn-web" href="https://4mrfw46u749fp.doubao.link/app/app_17m3ghhsezb#join=XEYBEB" target="_blank" rel="noopener">网页端入口</a>
+      <a class="nav-btn nav-btn-donate" href="https://ifdian.net/a/thechess" target="_blank" rel="noopener">赞助支持</a>
+      <a class="nav-btn" href="#download">下载游戏</a>
+    </div>
+  </div>
+
+  <header class="hero card reveal">
+    <div class="hero-logo">
+      <img src="https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/logo.png" alt="The Chess Logo" referrerpolicy="no-referrer" onerror="fallbackImg(this, 'logo.png')">
+    </div>
+
+    <span class="badge">
+      <span class="dot"></span>
+      正式公测 · 2026.12.07
+    </span>
+
+    <h1>The <span class="grad">Chess</span></h1>
+
+    <p class="subtitle">历史策略对战题材回合制卡牌游戏 · 仅 Android 端</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        立即下载
+      </a>
+
+      <a class="btn btn-donate" href="https://ifdian.net/a/thechess" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        赞助支持
+      </a>
+
+      <a class="btn btn-ghost" href="#notice">查看公告</a>
+    </div>
+  </header>
+
+  <section class="card reveal" id="notice">
+    <h2>公告</h2>
+
+    <div class="notice-title">关于正式版公测与漏洞修复公告</div>
+
+    <ul class="notice-list">
+      <li>本软件由 <strong>奇點游戏工作室™</strong> 制作与开发，<strong>LSO AB™</strong>、<strong>碳基生物綜合體工作室™「LunarX AB™」</strong>提供技术支持。</li>
+      <li>本游戏完全免费游玩，如遇收费情况均为诈骗。</li>
+      <li>本游戏版权归上述三个工作室共同所有，未经允许不得盗版、抄袭、套用奇點游戏工作室™、LSO AB™、碳基生物綜合體工作室™「LunarX AB™」的一切著作权。</li>
+      <li>首次制作游戏，如有不足还请谅解。</li>
+      <li>如有任何建议与无法解决的游戏漏洞，请通过下方邮箱或微信联系。</li>
+    </ul>
+
+    <p class="warn">如遇任何以本游戏名义强制收费的行为，请勿付款，并欢迎反馈。赞助支持完全自愿，不影响任何游戏功能。</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>游戏介绍</h2>
+
+    <p><strong>The Chess</strong> 游戏于 <strong>2026 年 12 月 7 日</strong>正式公测，欢迎所有体验者前来体验试玩。</p>
+
+    <p style="margin-top:8px;">
+      游戏内容为历史策略对战题材回合制卡牌游戏，仅支持安卓端。目前由于技术原因，还不支持联机和 iOS 端。
+    </p>
+
+    <p style="margin-top:8px;">
+      如遇 BUG 随时反馈，目前正在优化游戏。可通过下方邮箱或微信联系。
+    </p>
+  </section>
+
+  <section class="card reveal" id="studios">
+    <h2>制作与技术团队</h2>
+
+    <div class="studio-grid">
+      <div class="studio-card">
+        <div class="studio-logo-box">
+          <img src="https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/studio-qidian.png" alt="奇點游戏工作室 Logo" referrerpolicy="no-referrer" onerror="fallbackImg(this, 'studio-qidian.png')">
+        </div>
+        <div class="studio-name">奇點游戏工作室™</div>
+        <div class="studio-sub">制作与开发</div>
+      </div>
+
+      <div class="studio-card">
+        <div class="studio-logo-box">
+          <img src="https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/studio-lso-lunax.png" alt="LSO AB / 碳基生物綜合體工作室 Logo" referrerpolicy="no-referrer" onerror="fallbackImg(this, 'studio-lso-lunax.png')">
+        </div>
+        <div class="studio-name">LSO AB™<br>碳基生物綜合體工作室™「LunarX AB™」</div>
+        <div class="studio-sub">技术支持</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h2>游戏特性</h2>
+
+    <div class="features">
+      <div class="feat">
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <h3>回合制卡牌</h3>
+        <p>策略出牌与回合博弈，节奏清晰，适合碎片时间游玩。</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>历史策略对战题材</h3>
+        <p>以历史策略对战为主题，构筑属于你的卡牌对局。</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3>完全免费</h3>
+        <p>游戏完全免费游玩，如遇收费情况均为诈骗。</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <h3>仅 Android 端</h3>
+        <p>当前仅支持安卓，iOS 端与联机功能暂未开放。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal" id="download">
+    <h2>下载与试玩</h2>
+
+    <div class="download-grid">
+      <div class="download-item primary">
+        <h3>Android APK</h3>
+        <p class="desc">v2.0.1 · 直接安装，无需应用商店</p>
+
+        <a class="btn btn-primary" href="https://gitcode.com/TanjiShengwu2515/the-chess-official-website/releases/download/v2.0.1.official/the-chess-v2.0.1.apk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          下载 APK
+        </a>
+      </div>
+
+      <div class="download-item">
+        <h3>网页版</h3>
+        <p class="desc">浏览器直接打开，无需安装</p>
+
+        <a class="btn btn-ghost" href="https://4mrfw46u749fp.doubao.link/app/app_17m3ghhsezb#join=XEYBEB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          进入网页版
+        </a>
+      </div>
+
+      <div class="download-item">
+        <h3>iOS 端</h3>
+        <p class="desc">由于技术原因，暂不支持 iOS 端</p>
+        <span class="btn btn-ghost disabled">暂不支持</span>
+      </div>
+    </div>
+
+    <p class="tip">安装 APK 时，系统可能提示“未知来源应用”，需要在设置中允许浏览器或文件管理器安装。</p>
+  </section>
+
+  <section class="card reveal" id="status">
+    <h2>平台与联机状态</h2>
+
+    <ul class="status-list">
+      <li>
+        <span>Android 端</span>
+        <span class="status-pill ok">已支持</span>
+      </li>
+
+      <li>
+        <span>网页版</span>
+        <span class="status-pill ok">可游玩</span>
+      </li>
+
+      <li>
+        <span>iOS 端</span>
+        <span class="status-pill na">暂不支持</span>
+      </li>
+
+      <li>
+        <span>联机功能</span>
+        <span class="status-pill na">暂不支持</span>
+      </li>
+
+      <li>
+        <span>完全免费</span>
+        <span class="status-pill ok">是</span>
+      </li>
+    </ul>
+
+    <p class="warn">当前由于技术原因暂不支持联机与 iOS 端；如遇收费情况均为诈骗。</p>
+  </section>
+
+  <section class="card reveal" id="donate">
+    <h2>赞助支持</h2>
+
+    <div class="donate-card">
+      <p>
+        <strong>The Chess</strong> 完全免费游玩，所有功能不设付费门槛。<br>
+        如果你愿意支持我们继续优化游戏与维护开发，可通过爱发电进行自愿赞助。
+      </p>
+
+      <a class="btn btn-donate" href="https://ifdian.net/a/thechess" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        前往爱发电赞助
+      </a>
+
+      <p class="warn" style="margin-top:16px; text-align:left;">
+        赞助完全自愿，不影响游戏正常游玩，也不会解锁额外功能。如遇任何以本游戏名义的强制收费，请勿付款。
+      </p>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h2>反馈与交流</h2>
+
+    <p>如有任何建议与无法解决的游戏漏洞，请通过以下方式联系。</p>
+
+    <div class="contact-list">
+      <a class="contact-item" href="mailto:tanjishengwuios@qq.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 6L2 7"/>
+        </svg>
+        tanjishengwuios@qq.com
+      </a>
+
+      <a class="contact-item" href="mailto:tanjishengwuios@foxmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 6L2 7"/>
+        </svg>
+        tanjishengwuios@foxmail.com
+      </a>
+
+      <a class="contact-item" href="mailto:tanjishengwuios@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 6L2 7"/>
+        </svg>
+        tanjishengwuios@gmail.com
+      </a>
+
+      <span class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        微信：Lunar_X_2515
+      </span>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 奇點游戏工作室™ · LSO AB™ · 碳基生物綜合體工作室™「LunarX AB™」 · The Chess</p>
+    <p>本页面为静态官网，不收集任何用户数据。</p>
+  </footer>
+
+</div>
+
+<!-- 背景音乐 -->
+<audio id="bgMusic" loop preload="auto"></audio>
+
+<!-- 右下角音乐控制按钮 -->
+<button id="musicToggle" class="music-btn" type="button" aria-label="关闭背景音乐">
+  <span class="music-ico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+  </span>
+  <span class="music-info">
+    <span class="music-title">Tsuki No Koibumi 2-C418/Laura Shigihara</span>
+    <span class="music-status" id="musicText">正在加载音乐…</span>
+  </span>
+</button>
+
+<script>
+  const GITCODE_BASES = [
+    'https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/',
+    'https://gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/',
+    'https://gitcode.com/TanjiShengwu2515/the-chess-official-website/-/raw/main/',
+    './'
+  ];
+
+  function fallbackImg(img, filename) {
+    const next = Number(img.dataset.fallbackIndex || 0);
+    if (next >= GITCODE_BASES.length) return;
+    img.dataset.fallbackIndex = String(next + 1);
+    img.src = GITCODE_BASES[next] + filename;
+  }
+
+  (function testBackground() {
+    const bgEl = document.getElementById('bgPhoto');
+    let idx = 0;
+    function tryLoad() {
+      if (idx >= GITCODE_BASES.length) return;
+      const test = new Image();
+      test.referrerPolicy = 'no-referrer';
+      test.onload = () => {
+        bgEl.style.backgroundImage = `url("${GITCODE_BASES[idx]}bg.jpg")`;
+      };
+      test.onerror = () => {
+        idx++;
+        tryLoad();
+      };
+      test.src = GITCODE_BASES[idx] + 'bg.jpg';
+    }
+    tryLoad();
+  })();
+
+  /* ================= 背景音乐逻辑（多源自动切换 + 点击重试） ================= */
+  const audio = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicToggle');
+  const musicText = document.getElementById('musicText');
+
+  // 文件名含空格，做 URL 编码；同时尝试 GitCode API 直链与 Raw 直链
+  const AUDIO_FILE_ENCODED = encodeURIComponent('Tsuki No Koibumi 2.mp3');
+  const AUDIO_SOURCES = [
+    'https://api.gitcode.com/api/v5/repos/TanjiShengwu2515/the-chess-official-website/raw/' + AUDIO_FILE_ENCODED + '?ref=main',
+    'https://raw.gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/' + AUDIO_FILE_ENCODED,
+    'https://gitcode.com/TanjiShengwu2515/the-chess-official-website/-/raw/main/' + AUDIO_FILE_ENCODED,
+    'https://gitcode.com/TanjiShengwu2515/the-chess-official-website/raw/main/' + AUDIO_FILE_ENCODED,
+    './' + AUDIO_FILE_ENCODED
+  ];
+
+  let audioIndex = 0;
+  let userStopped = false;
+  let audioFailed = false;
+
+  audio.loop = true;
+  audio.volume = 0.55;
+  audio.preload = 'auto';
+
+  function updateMusicUI(playing) {
+    if (audioFailed) {
+      musicBtn.classList.add('unavailable', 'muted');
+      musicText.textContent = '音乐加载失败 · 点击重试';
+      musicBtn.setAttribute('aria-label', '重试加载背景音乐');
+      return;
+    }
+    musicBtn.classList.remove('unavailable');
+    if (playing) {
+      musicBtn.classList.remove('muted');
+      musicText.textContent = '正在播放 · 点击关闭';
+      musicBtn.setAttribute('aria-label', '关闭背景音乐');
+    } else {
+      musicBtn.classList.add('muted');
+      musicText.textContent = userStopped ? '已关闭 · 点击开启' : '点击开启音乐';
+      musicBtn.setAttribute('aria-label', '开启背景音乐');
+    }
+  }
+
+  function tryPlayMusic() {
+    if (userStopped || audioFailed) return;
+    const promise = audio.play();
+    if (promise && typeof promise.then === 'function') {
+      promise.then(() => {
+        updateMusicUI(true);
+      }).catch(() => {
+        updateMusicUI(false);
+      });
+    }
+  }
+
+  function loadAudioSource() {
+    if (audioIndex >= AUDIO_SOURCES.length) {
+      audioFailed = true;
+      updateMusicUI(false);
+      return;
+    }
+    audioFailed = false;
+    audio.src = AUDIO_SOURCES[audioIndex];
+    audio.load();
+    tryPlayMusic();
+  }
+
+  audio.addEventListener('error', () => {
+    if (audioIndex < AUDIO_SOURCES.length - 1) {
+      audioIndex++;
+      loadAudioSource();
+    } else {
+      audioFailed = true;
+      updateMusicUI(false);
+    }
+  });
+
+  audio.addEventListener('canplay', () => {
+    if (!userStopped && !audioFailed && audio.paused) {
+      tryPlayMusic();
+    }
+  });
+
+  audio.addEventListener('playing', () => {
+    audioFailed = false;
+    updateMusicUI(true);
+  });
+
+  audio.addEventListener('play', () => updateMusicUI(true));
+  audio.addEventListener('pause', () => updateMusicUI(false));
+
+  musicBtn.addEventListener('click', () => {
+    if (audioFailed) {
+      // 点击重试
+      audioFailed = false;
+      userStopped = false;
+      audioIndex = 0;
+      musicText.textContent = '正在重新加载音乐…';
+      loadAudioSource();
+      return;
+    }
+    if (audio.paused) {
+      userStopped = false;
+      tryPlayMusic();
+    } else {
+      userStopped = true;
+      audio.pause();
+      updateMusicUI(false);
+    }
+  });
+
+  function unlockPlayOnce() {
+    if (userStopped || audioFailed) return;
+    if (audio.paused) {
+      audio.play().then(() => updateMusicUI(true)).catch(() => {});
+    }
+  }
+  document.addEventListener('pointerdown', unlockPlayOnce, { once: true });
+  document.addEventListener('touchstart', unlockPlayOnce, { once: true });
+  document.addEventListener('keydown', unlockPlayOnce, { once: true });
+
+  loadAudioSource();
+
+  /* ================= 滚动入场动画 ================= */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
